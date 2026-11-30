@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Home - MindedHealth{% endblock %}
+{% block title %}עמוד הבית - MindedHealth{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -53,20 +53,20 @@
 <div class="container">
     {% if user.is_authenticated and user.role == 'patient' %}
         <div class="welcome-container">
-            <h2>Welcome, {{ user.username }}!</h2>
-            <p>What would you like to do today?</p>
+            <h2>ברוך הבא, {{ user.username }}!</h2>
+            <p>מה תרצה לעשות היום?</p>
             <div class="action-buttons">
-                <a href="{% url 'dashboard:dashboard_home' %}"><button>Document</button></a>
-                <a href="{% url 'insights:ai_insight_page' %}"><button>See Insights</button></a>
-                <a href="{% url 'medications:medications_page' %}"><button>Manage Medications</button></a>
-                <a href="{% url 'chat_room' %}"><button>Chat</button></a>
-                <button onclick="toggleSearchForm()">What interests you?</button>
+                <a href="{% url 'dashboard:dashboard_home' %}"><button>תיעוד</button></a>
+                <a href="{% url 'insights:ai_insight_page' %}"><button>לראות תובנות</button></a>
+                <a href="{% url 'medications:medications_page' %}"><button>ניהול תרופות</button></a>
+                <a href="{% url 'chat_room' %}"><button>צ'אט</button></a>
+                <button onclick="toggleSearchForm()">מה מעניין אותך?</button>
             </div>
 
             <div id="search-form" style="display:none;" class="search-container">
                 <form action="{% url 'what_interested_you:search' %}" method="get">
-                    <input type="text" name="q" placeholder="Search mental health topics" required>
-                    <button type="submit">Search</button>
+                    <input type="text" name="q" placeholder="חפש נושאים בבריאות הנפש" required>
+                    <button type="submit">חיפוש</button>
                 </form>
             </div>
         </div>
@@ -83,11 +83,11 @@
         </script>
     {% else %}
         <p class="welcome-text">
-            Welcome to <strong>MindedHealth</strong>, a safe and supportive space where you can
-            track your mental well-being, gain valuable insights, and take small steps toward a
-            healthier, more balanced life.<br><br>
-            To understand more about our work and how MindedHealth can help you, please
-            <a href="{% url 'about_us' %}">click here</a> to visit our About page.
+            ברוכים הבאים ל-<strong>MindedHealth</strong>, מקום בטוח ותומך שנמצא כאן בשבילכם,
+            ללוות אתכם יום-יום: להקשיב לרגשות שלכם, לגלות תובנות שעוזרות, ולעשות צעד קטן בכל
+            פעם לקראת איזון ורוגע.<br><br>
+            כדי להבין יותר על העבודה שלנו ואיך MindedHealth יכולה לעזור לכם,
+            <a href="{% url 'about_us' %}">לחצו כאן</a> לכניסה לעמוד אודות.
         </p>
     {% endif %}
 </div>

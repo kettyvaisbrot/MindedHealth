@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Login - MindedHealth{% endblock %}
+{% block title %}התחברות - MindedHealth{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -55,29 +55,29 @@
 
 {% block content %}
 <div class="container">
-    <h2>Login</h2>
+    <h2>התחברות</h2>
     <form method="post">
         {% csrf_token %}
-        <label for="username">Username:</label>
+        <label for="username">שם משתמש:</label>
         <input type="text" name="username" id="username" required>
         {% if form.username.errors %}
             <p style="color:red;">{{ form.username.errors.0 }}</p>
         {% endif %}
 
-        <label for="password">Password:</label>
+        <label for="password">סיסמה:</label>
         <input type="password" name="password" id="password" required>
         {% if form.non_field_errors %}
             <p style="color:red;">{{ form.non_field_errors.0 }}</p>
         {% endif %}
 
-        <button type="submit">Login</button>
+        <button type="submit">התחברות</button>
     </form>
 
     <div class="text-center">
-        <a href="{% url 'password_reset' %}">Forgot Password?</a>
+        <a href="{% url 'password_reset' %}">שכחת סיסמה?</a>
     </div>
     <div class="text-center">
-        <span>Still not registered? <a href="{% url 'register' %}">Click here</a></span>
+        <span>עוד לא נרשמת? <a href="{% url 'register' %}">לחץ כאן</a></span>
     </div>
 </div>
 {% endblock %}
