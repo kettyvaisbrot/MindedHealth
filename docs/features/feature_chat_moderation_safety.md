@@ -153,6 +153,17 @@ ChatConsumer.receive()
   └─ 7. none matched → ChatMessage.objects.create() + broadcast (existing, unchanged)
 ```
 
+**תוספת (2026-11-23): שימוש בתור Celery הקיים, לא תשתית חדשה.** שני השלבים ב-6.d
+ו-§13 שלב 5 שמסתמכים על Celery (`async re-check` על כשל OpenAI, ו-
+`purge_old_safety_flags`) **לא דורשים תשתית נוספת** — יש כבר `celery-worker` +
+`celery-beat` רצים בפרודקשן (`chat/tasks.py::end_chat_day` הוא כרגע ה-task היחיד
+שרץ בהם). שני ה-tasks החדשים נרשמים לצד `end_chat_day` באותו `MindedHealth/celery.py`
+app — זה ניצול של תור שכבר קיים ועובד, לא פרויקט תשתית בפני עצמו. חשוב גם להבחין בין
+שני דפוסי ה-async כאן: (א) ה-crisis check המהיר (6.a-6.c) נשאר **סינכרוני** בתוך
+`receive()` כדי שההודעה תיחסם/תתריע לפני תצוגה; (ב) ה-Celery task (6.d) הוא
+**אסינכרוני ורטרואקטיבי** — רק למקרה שבדיקת ה-AI הראשית נכשלה (fail-open), לא
+תחליף לבדיקה הראשית.
+
 `ai_microservice` gains one new endpoint, following the existing `/generate-insight`
 pattern (internal-key auth via `X-Internal-Key`, reusing `INTERNAL_API_KEY` and the
 existing failure-count/circuit-breaker mechanism):
