@@ -77,7 +77,7 @@ DEFAULT_FROM_EMAIL = f"MindedHealth <{EMAIL_HOST_USER}>"
 TIME_ZONE = 'Asia/Jerusalem'
 USE_TZ = True
 USE_I18N = True
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'he'
 
 # =======================
 # ENV KEYS
