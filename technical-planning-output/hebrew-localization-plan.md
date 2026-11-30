@@ -115,7 +115,7 @@ Hebrew, Frank Ruhl Libre) — אותו משפט בדיוק בכל גופן, כו
 | PR | קבצים | הערות |
 |---|---|---|
 | **PR1 — יסוד** | `base.html` (`lang="he" dir="rtl"`) + CSS משותף ל-logical properties | בלי טקסט חדש — רק תשתית. גופן נשאר Arial, לא נוגעים |
-| **PR2 — דפי כניסה/שיתוף** | `home.html`, `about.html`, `features.html`, `login.html`, `register.html`, `password_reset*.html` (5 קבצים) + `users/forms/user_forms.py` (`label=`, `help_text=`) | ✅ **תרגום מלא אושר (97 שורות)** — ראו §8. מוכן למימוש בקוד |
+| **PR2 — דפי כניסה/שיתוף** | `home.html`, `about.html`, `features.html`, `login.html`, `register.html`, `password_reset*.html` (5 קבצים), `base.html` (navbar/footer בלבד — טקסט, לא תשתית) + `users/forms/user_forms.py` (`label=`, `help_text=`) | ✅ **מומש בקוד** — PR https://github.com/kettyvaisbrot/MindedHealth/pull/77 (לתוך ברנץ' האפי `feature/hebrew-localization`). נמצאה ותורגמה מחרוזת נוספת שלא הייתה בגיליון המקורי (`register.html` — "Already registered? Click here to login") |
 | **PR3 — מסך מטפל** | `therapist_page.html`, `users/therapist_dashboard.html`, `users/patient_detail.html`, `therapist_portal/patient_documentation.html`, `therapist_portal/patient_seizures.html`, `therapist_portal/patient_medications.html` | |
 | **PR4 — מסך מטופל (יומן יומי)** | `dashboard/dashboard.html`, `dashboard/category_edit.html`, `dashboard/category_exists.html`, `dashboard/chat.html`, `dashboard/log_category.html`, `dashboard/medication_edit.html`, `medications/medications_page.html`, `medications/medications.html`, `medications/confirm_delete.html`, `insights/insights.html`, `my_statistics/statistics.html` + `dashboard/views.py` (הודעות JSON + `verbose_name` על שדות המודלים) + `what_interested_you/forms.py` | ה-PR הכי גדול — יש מקום לפצל אם ירצה |
 | **PR5 — מסך משפחה** | `users/family_dashboard.html`, `family_member_page.html` | מסכים כמעט ריקים היום — PR קטן |
@@ -210,6 +210,7 @@ Claude הוסיף בסוף כל תרגום את האימוג'י שהופיע ב�
 | 69 | Role: | register.html:94 | label | סוג משתמש |
 | 70 | Patient's Email: | register.html:101 | label (מופיע רק אם נבחר role=family) | אימייל המטופל |
 | 71 | Register | register.html:108 | כפתור שליחה | הרשמה |
+| 97 | Already registered? Click here to login | register.html:113 | **נמצא בפועול בקוד, לא היה בגיליון המקורי** — מקביל ל-#62 (login.html) | כבר נרשמת? [לחץ כאן להתחברות] |
 
 > ⚠️ **אזהרה (מהגיליון):** `password_reset*.html` — 4 עמודים עצמאיים (`<html>` מלא, לא `extends base.html`). צריך `lang`/`dir` משלהם בנפרד — **PR1 לא מכסה אותם**, חובה לטפל בזה בתוך PR2.
 
@@ -248,6 +249,7 @@ Claude הוסיף בסוף כל תרגום את האימוג'י שהופיע ב�
 
 ---
 
-**מצב:** מסמך תכנון, מוכן לביצוע. כל ההחלטות ב-§0 נעולות. תרגום PR2 (§8) מלא
-ומאושר. סדר ה-PRs ב-§7 הוא הצעד הבא בפועל — PR2 מוכן למימוש בקוד; PR3 ואילך
-טרם עברו את שלב איתור המחרוזות/תרגום.
+**מצב:** PR1 ו-PR2 מומשו בקוד ונפתחו כ-PRs נפרדים (#76, #77) שמוזגים לברנץ'
+האפי `feature/hebrew-localization` (לא ישירות ל-main — main יקבל PR אחד
+מה-epic branch בסוף כל התהליך). PR3 ואילך טרם עברו את שלב איתור
+המחרוזות/תרגום.
