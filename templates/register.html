@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Register - MindedHealth{% endblock %}
+{% block title %}הרשמה - MindedHealth{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -55,7 +55,7 @@
 
 {% block content %}
 <div class="container">
-    <h2>Register</h2>
+    <h2>הרשמה</h2>
     <form method="post">
         {% csrf_token %}
 
@@ -67,50 +67,50 @@
             </ul>
         {% endif %}
 
-        <label for="id_username">Username:</label>
+        <label for="id_username">שם משתמש:</label>
         {{ form.username }}
         {% for error in form.username.errors %}
             <p style="color:red;">{{ error }}</p>
         {% endfor %}
 
-        <label for="id_email">Email:</label>
+        <label for="id_email">אימייל:</label>
         {{ form.email }}
         {% for error in form.email.errors %}
             <p style="color:red;">{{ error }}</p>
         {% endfor %}
 
-        <label for="id_password1">Password:</label>
+        <label for="id_password1">סיסמה:</label>
         {{ form.password1 }}
         {% for error in form.password1.errors %}
             <p style="color:red;">{{ error }}</p>
         {% endfor %}
 
-        <label for="id_password2">Confirm Password:</label>
+        <label for="id_password2">אימות סיסמה:</label>
         {{ form.password2 }}
         {% for error in form.password2.errors %}
             <p style="color:red;">{{ error }}</p>
         {% endfor %}
 
-        <label for="id_role">Role:</label>
+        <label for="id_role">סוג משתמש</label>
         {{ form.role }}
         {% for error in form.role.errors %}
             <p style="color:red;">{{ error }}</p>
         {% endfor %}
 
         <div id="patient-email-field" style="display:none;">
-            <label for="id_patient_email">Patient's Email:</label>
+            <label for="id_patient_email">אימייל המטופל</label>
             {{ form.patient_email }}
             {% for error in form.patient_email.errors %}
                 <p style="color:red;">{{ error }}</p>
             {% endfor %}
         </div>
 
-        <button type="submit">Register</button>
+        <button type="submit">הרשמה</button>
     </form>
 
 
     <div class="text-center">
-        <span>Already registered? <a href="{% url 'login' %}">Click here to login</a></span>
+        <span>כבר נרשמת? <a href="{% url 'login' %}">לחץ כאן להתחברות</a></span>
     </div>
 </div>
 

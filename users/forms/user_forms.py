@@ -6,15 +6,15 @@ User = get_user_model()
 
 class CustomUserCreationForm(UserCreationForm):
     ROLE_CHOICES = (
-        ('patient', 'Patient'),
-        ('therapist', 'Therapist'),
-        ('family', 'Family Member'),
+        ('patient', 'מטופל'),
+        ('therapist', 'מטפל'),
+        ('family', 'בני משפחה'),
     )
 
     role = forms.ChoiceField(choices=ROLE_CHOICES, required=True)
     patient_email = forms.EmailField(
         required=False,
-        help_text="Required if registering as a family member."
+        help_text="נדרש אם מתחברים כמשתמש בן משפחה"
     )
 
     class Meta:
@@ -27,14 +27,14 @@ class CustomUserCreationForm(UserCreationForm):
         patient_email = cleaned_data.get("patient_email")
 
         if role == "family" and not patient_email:
-            self.add_error("patient_email", "Patient email is required for family members.")
+            self.add_error("patient_email", "האימייל של המטופל נדרש לבני משפחה")
 
         return cleaned_data
 
 
 class CustomAuthenticationForm(AuthenticationForm):
     username = forms.CharField(
-        label="Username or Email",
+        label="שם משתמש או אימייל",
         widget=forms.TextInput(attrs={"autofocus": True})
     )
 
