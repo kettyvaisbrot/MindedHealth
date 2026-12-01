@@ -99,25 +99,14 @@ Both inter-service hops are authenticated with a short-lived internal RS256 JWT,
 - **Production:** Containerized PostgreSQL 15 (`docker-compose.yml`), running on the same EC2 instance as the app — **not** a managed AWS RDS instance.
 - **Caching/sessions/broker:** Redis, used for: the Django cache backend, cache-backed sessions, the Channels layer, the Celery broker, DRF throttling counters (incl. a scoped rate limit on the AI-insight endpoint to cap OpenAI spend), and django-axes lockout counters. insights_service additionally runs its own separate Redis client for its 24h AI-insight cache.
 
-### Required Environment Variables (`.env`)
+### Secrets Management
 
-```
-DJANGO_SECRET_KEY=
-DJANGO_DEBUG=True
-OPENAI_API_KEY=
-AI_SERVICE_URL=http://localhost:8001   # insights_service → ai_microservice; or http://ai-microservice:8001 in Docker Compose
-REDIS_HOST=localhost
-REDIS_PORT=6379
-DB_NAME=mindedhealth
-DB_USER=mindeduser
-DB_PASSWORD=
-DB_HOST=localhost
-DB_PORT=5432
-EMAIL_HOST_USER=
-EMAIL_HOST_PASSWORD=
-GOOGLE_SEARCH_API_KEY=
-GOOGLE_SEARCH_CSE_ID=
-```
+- Secrets are managed using AWS Secrets Manager.
+- Never hardcode secrets or credentials.
+- Never retrieve or expose actual secret values.
+- Follow the existing secrets management implementation.
+- Never commit secrets or .env files.
+- Never enable Django DEBUG in production.
 
 ### Infrastructure
 
