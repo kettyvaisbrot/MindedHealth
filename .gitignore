@@ -36,4 +36,4 @@ dist/
 .vscode/
 .idea/
 *.swp
-CLAUDE.md
+*.local.md
